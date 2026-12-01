@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090c" media="(prefers-color-scheme: dark)">
 <title>Мои финансы</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -179,6 +179,83 @@ tr:last-child td{border-bottom:0}
 .back svg{width:22px;height:22px}
 .mt{margin-top:16px}
 textarea.code{width:100%;min-height:140px;border-radius:14px;border:0;background:var(--card);padding:12px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+/* ===== Liquid Glass ===== */
+:root{
+--bg:light-dark(#f3f4f7,#08090c);
+--m1:light-dark(rgba(150,180,230,.45),rgba(60,90,170,.28));--m2:light-dark(rgba(190,175,235,.35),rgba(100,70,170,.2));
+--m3:light-dark(rgba(170,215,215,.35),rgba(40,110,120,.16));--m4:light-dark(rgba(230,200,215,.3),rgba(130,50,90,.12));
+--g-bg:light-dark(rgba(255,255,255,.3),rgba(255,255,255,.055));
+--g-rim1:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.32));--g-rim2:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12));
+--g-hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18));
+--g-sh:light-dark(0 1px 1px rgba(0,0,0,.03),0 1px 1px rgba(0,0,0,.2)),light-dark(0 12px 32px rgba(30,40,70,.08),0 16px 40px rgba(0,0,0,.45));
+--g-glow:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.04));
+--g-bd:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.09));
+--fill:light-dark(rgba(255,255,255,.38),rgba(255,255,255,.05));
+--fill2:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));
+--sep:light-dark(rgba(40,45,70,.1),rgba(255,255,255,.08));
+--glass:light-dark(rgba(255,255,255,.4),rgba(30,30,36,.45));
+--card:var(--g-bg);--sh:none;
+--blur:blur(30px) saturate(170%) brightness(1.04)}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(55% 45% at 8% 0%,var(--m1),transparent 70%),radial-gradient(45% 40% at 100% 12%,var(--m2),transparent 70%),
+ radial-gradient(50% 45% at 90% 100%,var(--m3),transparent 70%),radial-gradient(45% 40% at 0% 100%,var(--m4),transparent 70%)}
+/* glass recipe: translucent tint + strong blur + specular rim + inner glow + soft depth */
+.card,.list,.mnav,select.pill,input.pill,.btn:not(.pri):not(.tint):not(.dan),.seg,.sync,.gear,.kpi{
+ background:var(--g-bg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:0;
+ box-shadow:var(--g-sh),inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2),inset 0 0 24px var(--g-glow)}
+.kpi{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--fill);box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.card,.list{position:relative;isolation:isolate;border-radius:28px}
+.card::before,.list::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+ background:radial-gradient(120% 60% at 0% 0%,light-dark(rgba(255,255,255,.45),rgba(255,255,255,.06)),transparent 55%),
+ linear-gradient(to top,light-dark(rgba(255,255,255,.18),rgba(255,255,255,.02)),transparent 30%)}
+.card::after,.list::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(140deg,var(--g-rim1),transparent 30%,transparent 65%,var(--g-rim2));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.row+.row::before{border-top-color:var(--sep)}
+button.row:hover{background:light-dark(rgba(255,255,255,.3),rgba(255,255,255,.04))}
+.bar{background:light-dark(rgba(60,70,110,.09),rgba(255,255,255,.08))}
+.bar i{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+/* controls */
+.seg{border-radius:16px;padding:3px}
+.seg button{border-radius:13px}
+.seg button[aria-pressed=true]{background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));box-shadow:0 2px 8px rgba(0,0,0,.07),inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.btn.pri,.fab,.side button[aria-current=page],.chips button[aria-pressed=true]{
+ background:light-dark(rgba(0,122,255,.88),rgba(10,132,255,.85));color:#fff;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+ box-shadow:0 6px 18px color-mix(in srgb,var(--blue) 28%,transparent),inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.18)}
+.btn.tint{background:light-dark(rgba(0,122,255,.1),rgba(10,132,255,.16));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.btn.dan{box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.mnav{padding:4px}
+.tog{background:light-dark(rgba(120,120,140,.18),rgba(255,255,255,.12));box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.tog::after{box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 -1px 0 rgba(0,0,0,.05)}
+.badge{background:var(--fill);box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.ic{box-shadow:inset 1px 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.08)}
+/* sidebar & tab bar */
+@media(min-width:900px){
+ .side{background:light-dark(rgba(255,255,255,.28),rgba(255,255,255,.035));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border-right:0;box-shadow:inset -1px 0 0 var(--g-rim2),1px 0 0 light-dark(rgba(0,0,0,.04),rgba(0,0,0,.4))}
+ .side button:hover{background:light-dark(rgba(255,255,255,.4),rgba(255,255,255,.05))}
+ .side .sync{box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}}
+.tabbar{background:light-dark(rgba(255,255,255,.32),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.05);backdrop-filter:blur(26px) saturate(190%) brightness(1.05);
+ border:0;border-radius:36px;box-shadow:0 14px 40px light-dark(rgba(30,40,70,.14),rgba(0,0,0,.55)),inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2),inset 0 0 22px var(--g-glow)}
+.tabbar button{border-radius:28px}
+.tabbar button[aria-current=page]{color:var(--blue);background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));
+ box-shadow:0 2px 10px rgba(0,0,0,.06),inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.gear{color:var(--blue)}
+/* sheets */
+.scrim{background:light-dark(rgba(20,25,40,.14),rgba(0,0,0,.4))}
+.sheet{background:light-dark(rgba(248,249,252,.62),rgba(28,28,34,.62));-webkit-backdrop-filter:blur(44px) saturate(180%);backdrop-filter:blur(44px) saturate(180%);
+ border:0;box-shadow:0 -10px 40px rgba(0,0,0,.16),inset 1px 1px 0 var(--g-rim1),inset -1px 0 0 var(--g-rim2)}
+.shd{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-radius:28px 28px 0 0;background:light-dark(rgba(248,249,252,.8),rgba(28,28,34,.82));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.form,.catgrid button,.chips button:not([aria-pressed=true]),.sheet .card{background:var(--fill2);border:0;box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.sheet .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet .card::before,.sheet .card::after{display:none}
+.catgrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
+.form{border-radius:18px}
+.sheet .seg{background:var(--fill)}
+textarea.code{background:var(--fill2);border:0;box-shadow:inset 1px 1px 0 var(--g-rim1)}
+.toast{background:light-dark(rgba(30,30,36,.62),rgba(80,80,88,.55));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 1px 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.2)}
+@media(prefers-reduced-transparency:reduce){.card,.list,.tabbar,.side,.sheet,.mnav,.seg{-webkit-backdrop-filter:none;backdrop-filter:none;background:light-dark(#fff,#1c1c1e)}}
 </style>
 </head>
 <body>

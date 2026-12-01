@@ -1,5 +1,5 @@
 // Офлайн-кэш приложения. При изменении файлов увеличьте номер версии.
-const V = 'mf-v2';
+const V = 'mf-v3';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const FB = 'https://www.gstatic.com/firebasejs/13.2.0/';
 const FB_FILES = ['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map(f => FB + f);
