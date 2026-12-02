@@ -388,6 +388,47 @@ details.cats[open] summary{margin-bottom:8px}
 .wopt .seg button{min-width:40px}
 form[data-ty=shift] .tp-money,form:not([data-ty=shift]) .tp-shift{display:none}
 .toast.act{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}.toast.act button{background:rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:7px 12px;font-weight:600;font-size:14px}
+/* ===== custom pickers ===== */
+.csel-native{display:none!important}
+.csel-btn{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;font-size:16px;color:var(--blue);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;max-width:100%;text-align:right;-webkit-appearance:none;appearance:none}
+.csel-btn .csel-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csel-btn svg{width:15px;height:15px;flex:none;opacity:.75}
+.csel-btn[aria-expanded=true]{opacity:.6}
+.fl .csel-btn{flex:1;min-width:0}
+.qrow .csel-btn{height:42px;min-height:42px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--blue) 12%,transparent);justify-content:space-between;width:100%}
+.csel-btn.pill{height:40px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--fill2);color:var(--ink);font-size:15px;box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+.pop{position:fixed;z-index:90;min-width:230px;max-width:min(340px,calc(100vw - 16px));max-height:min(60vh,460px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:20px;
+ font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);
+ background:light-dark(rgba(250,250,252,.8),rgba(40,40,46,.8));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+ box-shadow:0 20px 50px light-dark(rgba(20,30,60,.22),rgba(0,0,0,.6)),0 0 0 .5px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08)),inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2);
+ transform-origin:top right;animation:popin .18s cubic-bezier(.2,.9,.3,1.1)}
+:root[data-font=rounded] .pop{font-family:ui-rounded,"SF Pro Rounded",Nunito,-apple-system,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+@keyframes popin{from{opacity:0;transform:scale(.92)}}
+.pop .mh{font-size:12px;font-weight:600;color:var(--ink2);padding:10px 12px 4px;position:sticky;top:-6px;background:inherit}
+.pop .mi{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px 0 8px;border-radius:12px;font:inherit;font-size:16px;text-align:left;background:none;border:0;color:inherit;cursor:pointer}
+.pop .mi:hover,.pop .mi:focus-visible{background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.09));outline:none}
+.pop .mi .ck{width:22px;flex:none;color:var(--blue);display:flex;justify-content:center}.pop .mi .ck svg{width:17px;height:17px}
+.pop .mi[aria-selected=true]{font-weight:600}
+.pop.cal{width:318px;max-height:none;padding:12px 12px 14px;border-radius:24px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.cal-h b{font-size:17px;font-weight:650}
+.cal-h button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:none;border:0;cursor:pointer}
+.cal-h button svg{width:20px;height:20px}.cal-h button:hover{background:var(--fill)}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cal-g .wd{font-size:12px;font-weight:600;color:var(--ink2);padding:4px 0 6px}
+.cal-g button{height:40px;width:40px;justify-self:center;border-radius:50%;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
+.cal-g button:hover{background:var(--fill)}.cal-g button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.cal-g button.out{color:var(--ink3)}
+.cal-g button.td{color:var(--blue);font-weight:700}
+.cal-g button.sel{background:var(--blue);color:#fff;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--blue) 35%,transparent)}
+.cal-f{display:flex;gap:8px;margin-top:10px}.cal-f button{flex:1;min-height:38px;border-radius:99px;border:0;background:var(--fill2);font:inherit;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer;box-shadow:inset 1px 1px 0 var(--g-rim1),inset -1px -1px 0 var(--g-rim2)}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.shift-hero{display:flex;gap:14px;align-items:center;padding:4px 4px 16px}.shift-hero b{display:block;font-size:16px;font-weight:600}.shift-hero span span,.shift-hero div>span{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}.shift-hero .ic svg{width:26px;height:26px}
+.banner .t b span{font-size:inherit;color:inherit}.banner .t span span{font-size:inherit;color:inherit}
+.banner.live{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--green) 60%,transparent),var(--g-sh)}
+.tpl.shift-on{box-shadow:inset 0 0 0 1.5px var(--green)}
+.dg .lnk{float:right;font-size:13px;font-weight:600;color:var(--blue);background:none;border:0;padding:0}
+.wk-shift .btn.wide{min-height:40px}
+.dock .tabbar button.on-shift{position:relative}.dock .tabbar button.on-shift::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--g-bg)}
 @media(prefers-reduced-transparency:reduce){.card,.list,.tabbar,.side,.sheet,.mnav,.seg{-webkit-backdrop-filter:none;backdrop-filter:none;background:light-dark(#fff,#1c1c1e)}}
 </style>
 </head>
@@ -436,7 +477,7 @@ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',card:'M3 6h18v12H3zM3 
 target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
 plus:'M12 5v14M5 12h14',chev:'M15 5l-7 7 7 7',chevr:'M9 5l7 7-7 7',repeat:'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
 gearp:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4z',
-check:'M5 12.5l4.5 4.5L19 7.5',wallet:'M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M16 14h.01',brush:'M14 4l6 6-9 9H5v-6zM12 6l6 6',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',minus:'M5 12h14',down:'M12 4v16M5 13l7 7 7-7',up:'M12 20V4M5 11l7-7 7 7'};
+check:'M5 12.5l4.5 4.5L19 7.5',wallet:'M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M16 14h.01',brush:'M14 4l6 6-9 9H5v-6zM12 6l6 6',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',minus:'M5 12h14',updown:'M8 9l4-4 4 4M8 15l4 4 4-4',down:'M12 4v16M5 13l7 7 7-7',up:'M12 20V4M5 11l7-7 7 7'};
 const svg=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==='dots'?3.2:w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]}"/></svg>`;
 const EXP=[['food','Еда','food','#FF9500'],['transport','Транспорт','car','#007AFF'],['shopping','Покупки','bag','#FF2D55'],['fun','Развлечения','star','#AF52DE'],
 ['housing','Жильё','house','#A2845E'],['bills','Счета и связь','bolt','#FFB800'],['health','Здоровье','heart','#FF3B30'],['edu','Образование','book','#5856D6'],['pets','Питомцы','paw','#00A396'],['other','Другое','dots','#8E8E93']];
@@ -455,7 +496,7 @@ const COLS=['tx','rec','trips','texp','shifts','pay','goals','contrib'];
 
 /* ---------- state ---------- */
 const S={set:{...DEF,rates:{...RATES}}};COLS.forEach(c=>S[c]=[]);
-const DEF_WIDGETS=[{k:'balance',s:'m'},{k:'budget',s:'s'},{k:'salary',s:'s'},{k:'trip',s:'s'},{k:'goal',s:'s'},{k:'week',s:'m'},{k:'recent',s:'m'},{k:'quick',s:'m'}];
+const DEF_WIDGETS=[{k:'shift',s:'m'},{k:'balance',s:'m'},{k:'budget',s:'s'},{k:'salary',s:'s'},{k:'trip',s:'s'},{k:'goal',s:'s'},{k:'week',s:'m'},{k:'recent',s:'m'},{k:'quick',s:'m'}];
 const UI={editW:false,qcat:'exp:food:plain',tplS:[],tplW:[],view:'dashboard',month:curYM(),salMonth:curYM(),expTab:'ops',type:'all',cat:'',q:'',period:'month',trip:null,statN:6,cmpA:addMonths(curYM(),-1),cmpB:curYM()};
 const store={mode:'init',col:null,setRef:null,db:null,uid:null,unsubs:[],pend:{},err:'',loaded:new Set(),recDone:false,status:'Подключение…',cls:''};
 
@@ -474,14 +515,14 @@ const goalCur=g=>(+g.initial||0)+sum(S.contrib.filter(c=>c.goal===g.id),c=>c.amt
 
 function shiftCalc(s){
  const [h1,m1]=(s.start||'0:0').split(':').map(Number),[h2,m2]=(s.end||'0:0').split(':').map(Number);
- let mins=(h2*60+m2)-(h1*60+m1);if(mins<=0)mins+=1440;mins=Math.max(0,mins-(+s.brk||0));
+ let mins;if(s.open){const st=new Date(`${s.date}T${s.start||'00:00'}`).getTime();mins=isNaN(st)?0:Math.max(0,(Date.now()-st)/60000)}else{mins=(h2*60+m2)-(h1*60+m1);if(mins<=0)mins+=1440}mins=Math.max(0,mins-(+s.brk||0));
  const hrs=mins/60,thr=+(s.otAfter??S.set.otAfter)||0,mult=+(s.otMult??S.set.otMult)||1,rate=+s.rate||0;
  const auto=thr>0?Math.max(0,hrs-thr):0,xh=+s.xh||0,ot=auto+xh,reg=hrs-auto;
  const pay=reg*rate+ot*rate*mult+(+s.bonus||0);
  return {hrs:hrs+xh,ot,reg,rate,pay,bonus:+s.bonus||0,otPay:ot*rate*mult};
 }
 const shiftsIn=ym=>S.shifts.filter(s=>s.date?.startsWith(ym)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.start<b.start?1:-1));
-function salMonth(ym){const sh=shiftsIn(ym),c=sh.map(shiftCalc);const exp=sum(c,x=>x.pay),rec=sum(S.pay.filter(p=>p.ym===ym),p=>p.amt);
+function salMonth(ym){const sh=shiftsIn(ym),c=sh.filter(s=>!s.open).map(shiftCalc);const exp=sum(c,x=>x.pay),rec=sum(S.pay.filter(p=>p.ym===ym),p=>p.amt);
  return {sh,c,hrs:sum(c,x=>x.hrs),ot:sum(c,x=>x.ot),bonus:sum(c,x=>x.bonus),exp,rec,diff:rec-exp,days:new Set(sh.map(s=>s.date)).size}}
 function monthFlow(ym){const tx=S.tx.filter(t=>t.date?.startsWith(ym));
  const inc=sum(tx.filter(t=>t.type==='inc'),txVal),exp=sum(tx.filter(t=>t.type==='exp'),txVal);
@@ -620,12 +661,12 @@ function nav(){
  const ext=['look','prefs'].map(k=>`<button data-go="${k}" ${UI.view===k?'aria-current="page"':''}>${svg(EXTRA[k][1])}<span>${EXTRA[k][0]}</span></button>`).join('');
  $('#side').innerHTML=`<h1>Мои финансы</h1>${side}<div class="grow"></div>${ext}<div style="padding:10px 12px"><span class="sync ${store.cls}"><i></i>${esc(store.status)}</span></div>`;
  const act=inTabs(UI.view)?UI.view:'more';
- const tabs=[...tabKeys(),'more'].map(k=>{const [n,i]=PAGES[k]||EXTRA[k];return `<button data-go="${k}" ${act===k?'aria-current="page"':''}>${svg(i)}<span>${n}</span></button>`}).join('');
+ const tabs=[...tabKeys(),'more'].map(k=>{const [n,i]=PAGES[k]||EXTRA[k];return `<button data-go="${k}" ${act===k?'aria-current="page"':''}${k==='salary'&&openShift()?' class="on-shift" title="Смена идёт"':''}>${svg(i)}<span>${n}</span></button>`}).join('');
  $('#tabbar').innerHTML=`<div class="tabbar">${tabs}</div><button class="plus" data-act="plus" aria-label="Добавить">${svg('plus',2.6)}</button>`;
 }
 function go(v){if(!ALLV.includes(v))v='dashboard';$('#layer').innerHTML='';if(v!==UI.view)UI.editW=false;UI.view=v;if(v!=='travel')UI.trip=null;try{history.replaceState(null,'','#'+v)}catch{location.hash=v}render();window.scrollTo(0,0)}
 function plusAction(){const v=UI.view;
- if(v==='salary')return shiftSheet();if(v==='travel')return UI.trip?texpSheet():tripSheet();if(v==='savings')return goalSheet();
+ if(v==='salary')return openShift()?shiftEndSheet():shiftStartSheet();if(v==='travel')return UI.trip?texpSheet():tripSheet();if(v==='savings')return goalSheet();
  if(v==='budget')return budgetSheet();if(v==='rec')return recSheet();return quickSheet()}
 
 /* ---------- charts ---------- */
@@ -684,6 +725,7 @@ const pbar=(p,c)=>`<div class="bar"><i style="width:${Math.min(100,Math.max(0,p*
 
 /* ---------- widgets ---------- */
 const WIDGETS={
+ shift:{n:'Смена',d:'начать и закончить смену одной кнопкой',sizes:['s','m'],go:'salary'},
  balance:{n:'Баланс',d:'общий баланс и динамика',sizes:['m','l'],go:'stats'},
  month:{n:'Месяц',d:'доходы, расходы, поездки',sizes:['m'],go:'expenses'},
  budget:{n:'Бюджет',d:'сколько осталось до конца месяца',sizes:['s','m'],go:'budget'},
@@ -707,6 +749,8 @@ function weekDays(){const t=today(),dow=(parseD(t).getDay()+6)%7,mon=addDays(t,-
 function budgetInfo(ym=curYM()){const map={};S.tx.filter(t=>t.type==='exp'&&t.date?.startsWith(ym)).forEach(t=>map[t.cat]=(map[t.cat]||0)+txVal(t));const bud=S.set.budgets||{},tot=sum(Object.values(bud)),spent=sum(Object.keys(bud),k=>map[k]||0);return {map,bud,tot,spent,left:tot-spent}}
 const nextTrip=()=>S.trips.filter(t=>(t.end||t.start||'')>=today()).sort((a,b)=>(a.start||'').localeCompare(b.start||''))[0];
 const WV={
+ shift:s=>{const o=openShift(),M=salMonth(curYM());if(o){const c=shiftCalc(o);return ['Смена идёт','var(--green)','clock',`<div class="w-row"><div style="flex:1;min-width:0"><div class="w-val num"><span data-live="dur">${fmtH(c.hrs)}</span></div><div class="w-sub">с ${esc(o.start)}${o.date!==today()?' · '+esc(fmtD(o.date)):''} · ≈ <span data-live="pay">${m0(c.pay)}</span></div></div>${s==='m'?`<button class="btn pri" data-act="shiftEnd">Закончить</button>`:''}</div>${s==='s'?`<button class="btn pri wide" data-act="shiftEnd">Закончить</button>`:''}`]}
+  return ['Смена','var(--indigo)','clock',`<div class="w-row"><div style="flex:1;min-width:0"><div class="w-val">Не на смене</div><div class="w-sub">${esc(MN[+curYM().slice(5)-1])}: ${m0(M.exp)} · ${fmtH(M.hrs)}</div></div>${s==='m'?`<button class="btn pri" data-act="shiftStart">Начать смену</button>`:''}</div>${s==='s'?`<button class="btn pri wide" data-act="shiftStart">Начать</button>`:''}`]},
  balance:s=>{const T=totals(),f=monthFlow(curYM()),ms=[...Array(6)].map((_,i)=>addMonths(curYM(),i-5)),vals=ms.map((m,i)=>i===5?T.bal:balanceAt(m+'-31'));
   return ['Общий баланс','var(--blue)','wallet',`<div class="w-row"><div class="w-big num ${T.bal<0?'neg':''}">${m0(T.bal)}</div>${spark(vals,'var(--blue)')}</div>
   <div class="w-foot"><span class="pos">+${m0(f.inc)} доходы</span><span>−${m0(f.exp+f.trav)} расходы</span></div>${s==='l'?`<div class="kpis"><div class="kpi"><span>Свободно</span><b class="num">${m0(T.free)}</b></div><div class="kpi"><span>В накоплениях</span><b class="num">${m0(T.saved)}</b></div><div class="kpi"><span>Остаток месяца</span><b class="num ${f.net<0?'neg':'pos'}">${m0(f.net)}</b></div></div>`:''}`]},
@@ -829,9 +873,9 @@ function vSalary(){
  const mlabel=MN[+ym.slice(5)-1];
  return hdr('Зарплата',`сверхурочные ×${esc(S.set.otMult)} после ${esc(S.set.otAfter)} ч`,`<button class="btn" data-act="editRate">${esc(money(S.set.rate))}/ч</button>`)+
  `<div class="toolbar">${mnav(ym,'salMonth')}${isCur?`<span class="badge now">${M.sh.length?'Текущий месяц':'Новый месяц'}</span>`:`<button class="btn tint" data-act="salNow">К текущему</button>`}</div>
- ${prevWait?`<button class="card banner" data-act="addPayPrev"><span class="ic" style="background:var(--orange)">${svg('clock')}</span><span class="t"><b>${esc(MN[+pm.slice(5)-1])}: ${m0(P.exp-P.rec)} ждёт выплаты</b><span>Нажмите, когда деньги придут</span></span><span class="btn tint">Отметить</span></button>`:''}
+ ${shiftBanner()}${prevWait?`<button class="card banner" data-act="addPayPrev"><span class="ic" style="background:var(--orange)">${svg('clock')}</span><span class="t"><b>${esc(MN[+pm.slice(5)-1])}: ${m0(P.exp-P.rec)} ждёт выплаты</b><span>Нажмите, когда деньги придут</span></span><span class="btn tint">Отметить</span></button>`:''}
  <div class="grid g2"><div class="card"><h3>${esc(mlabel)} · заработано</h3><div class="big num">${m0(M.exp)}</div>
-  <div class="kpis k4">${kpi('Часы',fmtH(M.hrs))}${kpi('Смены',M.sh.length)}${kpi('Сверх.',fmtH(M.ot))}${kpi('Бонусы',m0(M.bonus))}</div></div>
+  <div class="kpis k4">${kpi('Часы',fmtH(M.hrs))}${kpi('Смены',M.sh.length)}${kpi('Сверх.',fmtH(M.ot))}${kpi('Чаевые',m0(M.bonus))}</div></div>
   <div class="card"><h3>Ожидается и получено</h3>
    <div class="w-foot" style="margin:0 0 8px"><span>Ожидается <b class="num">${m0(M.exp)}</b></span><span>получено <b class="num">${m0(M.rec)}</b></span></div>
    ${pbar(M.exp?M.rec/M.exp:0,M.diff<-0.5?'var(--orange)':'var(--green)')}
@@ -840,7 +884,7 @@ function vSalary(){
    <button class="btn pri wide mt" data-act="addPay">Отметить выплату</button></div></div>
  ${wds.length?`<div class="card" style="margin-bottom:16px"><h3>${isCur?'Эта неделя':'Последняя неделя месяца'} <span class="num" style="color:var(--ink)">${fmtH(sum(wh))} · ${m0(wp)}</span></h3><div class="w-week tall">${wh.map((h,i)=>`<div><div class="w-col"><i style="height:${h?Math.max(6,h/wmx*100):4}%;background:${h?'var(--blue)':'var(--track)'}"></i></div><span${wds[i]===today()?' class="on"':''}>${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}</span></div>`).join('')}</div></div>`:''}
  ${wk.length>1?`<div class="dg">По неделям</div><div class="list">${wk.map(w=>`<div class="row plain"><div class="t"><b>${esc(fmtD(w.mon))} – ${esc(fmtD(w.sun))}</b><span>${w.sh.length} ${plural(w.sh.length,'смена','смены','смен')} · ${fmtH(sum(w.c,x=>x.hrs))}</span></div><div class="v num">${m0(sum(w.c,x=>x.pay))}</div></div>`).join('')}</div>`:''}
- <div class="dg">Смены</div><div class="list">${M.sh.length?M.sh.map(s=>{const c=shiftCalc(s);return `<button class="row" data-act="editShift" data-id="${esc(s.id)}"><span class="ic" style="background:var(--indigo)">${svg('clock')}</span><div class="t"><b>${esc(dayLabel(s.date))}</b><span>${esc(s.start)}–${esc(s.end)}${+s.brk?' · перерыв '+esc(s.brk)+' мин':''} · ${fmtH(c.hrs)}${c.ot?' · сверх. '+fmtH(c.ot):''}${c.bonus?' · бонус '+esc(m0(c.bonus)):''}</span></div><div class="v num">${m0(c.pay)}<small>${esc(money(c.rate))}/ч</small></div></button>`}).join(''):empty(isCur?'Новый месяц — новый итог':'Смен нет','Нажмите «+», чтобы добавить смену: дату, время и перерыв.')}</div>
+ <div class="dg">Смены <button class="lnk" data-act="addShift">+ прошедшая смена</button></div><div class="list">${M.sh.length?M.sh.map(s=>{const c=shiftCalc(s);if(s.open)return `<button class="row" data-act="shiftEnd"><span class="ic" style="background:var(--green)">${svg('clock')}</span><div class="t"><b>${esc(dayLabel(s.date))} · идёт</b><span>с ${esc(s.start)} · <span data-live="dur">${fmtH(c.hrs)}</span></span></div><div class="v num">≈ <span data-live="pay">${m0(c.pay)}</span><small>закончить</small></div></button>`;return `<button class="row" data-act="editShift" data-id="${esc(s.id)}"><span class="ic" style="background:var(--indigo)">${svg('clock')}</span><div class="t"><b>${esc(dayLabel(s.date))}</b><span>${esc(s.start)}–${esc(s.end)}${+s.brk?' · перерыв '+esc(s.brk)+' мин':''} · ${fmtH(c.hrs)}${c.ot?' · сверх. '+fmtH(c.ot):''}${c.bonus?' · бонус '+esc(m0(c.bonus)):''}</span></div><div class="v num">${m0(c.pay)}<small>${esc(money(c.rate))}/ч</small></div></button>`}).join(''):empty(isCur?'Новый месяц — новый итог':'Смен нет','Нажмите «+», чтобы добавить смену: дату, время и перерыв.')}</div>
  <div class="dg">История по месяцам</div><div class="card scroll"><table><thead><tr><th>Месяц</th><th>Часы</th><th>Ожидалось</th><th>Получено</th><th>Разница</th></tr></thead><tbody>${hist.length?hist.map(h=>`<tr><td><button data-act="salGo" data-v="${h.m}" style="color:var(--blue)">${esc(monthName(h.m))}</button></td><td class="num">${fmtN(h.hrs,1)}</td><td class="num">${m0(h.exp)}</td><td class="num">${m0(h.rec)}</td><td class="num ${h.diff<-0.005?'neg':h.diff>0.005?'pos':''}">${m0(h.diff)}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">Истории пока нет</td></tr>'}</tbody></table></div>`;
 }
 
@@ -1006,7 +1050,7 @@ function texpSheet(e){const isNew=!e||!e.id;const t=tripOf(e?.trip||UI.trip);if(
  f.addEventListener('input',e=>{if(e.target.name==='cur'||e.target.name==='amt'){}upd()});f.cur.addEventListener('change',()=>{f.tamt.value='';upd()});upd()}
 function shiftSheet(s){const isNew=!s||!s.id;const last=S.shifts.slice().sort((a,b)=>(b.upd||0)-(a.upd||0))[0];s={date:today(),start:last?.start||'09:00',end:last?.end||'17:00',brk:last?.brk??30,rate:S.set.rate,bonus:'',xh:'',...(s||{})};
  const f=sheet(isNew?'Новая смена':'Смена',`<div class="form">${fl('Дата',inp('date',s.date,'date'))}${fl('Начало',inp('start',s.start,'time'))}${fl('Окончание',inp('end',s.end,'time'))}${fl('Перерыв, мин',inp('brk',s.brk,'number'))}</div>
-  <div class="form">${fl(`Ставка, ${esc(B())}/ч`,inp('rate',s.rate,'number'))}${fl('Доп. часы (сверхур.)',inp('xh',s.xh,'number','placeholder="0"'))}${fl('Бонус',inp('bonus',s.bonus,'number','placeholder="0"'))}${fl('Заметка',inp('note',s.note,'text','placeholder="Необязательно"'))}</div>
+  <div class="form">${fl(`Ставка, ${esc(B())}/ч`,inp('rate',s.rate,'number'))}${fl('Доп. часы (сверхур.)',inp('xh',s.xh,'number','placeholder="0"'))}${fl('Чаевые / бонус',inp('bonus',s.bonus,'number','placeholder="0"'))}${fl('Заметка',inp('note',s.note,'text','placeholder="Необязательно"'))}</div>
   <div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="muted">Итого за смену</span><span class="mid num" id="shTot"></span></div><div class="muted small" id="shDet"></div></div>`,
   v=>{if(!v.date||!v.start||!v.end){toast('Заполните дату и время');return false}const r=parseFloat(String(v.rate).replace(',','.'));if(!(r>=0)){toast('Укажите ставку');return false}
    put('shifts',{...s,date:v.date,start:v.start,end:v.end,brk:+v.brk||0,rate:r,xh:+v.xh||0,bonus:+v.bonus||0,note:v.note.trim(),otAfter:s.otAfter??S.set.otAfter,otMult:s.otMult??S.set.otMult});if(v.date.slice(0,7)!==UI.salMonth){UI.salMonth=v.date.slice(0,7)}},{delAct:isNew?null:()=>delUndo('shifts',s,'Смена удалена')});
@@ -1060,11 +1104,11 @@ function catOptions(sel,types=['exp','inc']){const g=[];
  if(types.includes('inc'))g.push(`<optgroup label="Доходы">${INC.map(([k,n])=>`<option value="inc:${k}" ${sel===`inc:${k}`?'selected':''}>${n}</option>`).join('')}</optgroup>`);return g.join('')}
 const parseCatV=v=>{const [type,c,sub]=String(v||'exp:other').split(':');return {type:type==='inc'?'inc':'exp',cat:CAT[c]?c:'other',sub:sub||''}};
 const quickRow=w=>`<div class="qrow"><label><span>Другая сумма</span><input class="qamt" inputmode="decimal" placeholder="0,00" aria-label="Сумма"></label><select class="qcat" aria-label="Категория">${catOptions(UI.qcat)}</select><button type="button" class="btn pri" data-act="qAdd">Добавить</button></div>`;
-function qAdd(row){if(!row)return;const inp=row.querySelector('.qamt'),sel=row.querySelector('.qcat');const a=parseFloat(String(inp.value).replace(',','.'));if(!(a>0)){toast('Введите сумму');inp.focus();return}
+function qAdd(row){if(!row)return;const inp=row.querySelector('.qamt'),sel=row.querySelector('select.qcat');const a=parseFloat(String(inp.value).replace(',','.'));if(!(a>0)){toast('Введите сумму');inp.focus();return}
  const c=parseCatV(sel.value);UI.qcat=sel.value;const o={id:newId(),type:c.type,cat:c.cat,amt:a,cur:B(),date:today(),note:''};if(SUBS[c.cat])o.sub=c.sub||SUBS[c.cat][SUBS[c.cat].length-1][0];
  put('tx',o);inp.value='';toast(`${subName(o)||cat(o.cat).n} ${o.type==='inc'?'+':'−'}${money(a)}`,{undo:()=>del('tx',o.id)})}
 function quickSheet(){const tp=templates();UI.tplS=tp;const at=S.trips.find(t=>tripStatus(t)[0]==='now');
- sheet('Быстро добавить',`<div class="tplgrid">${tp.map((t,i)=>`<button type="button" class="tpl${t.pi!=null?' pinned':''}" data-act="tplGo" data-src="s" data-v="${i}">${tplIcon(t)}<span><b>${esc(t.name)}</b><span>${esc(tplAmt(t))}</span></span></button>`).join('')}<button type="button" class="tpl new" data-act="tplNew"><span class="ic" style="background:var(--fill2);color:var(--blue)">${svg('plus',2.6)}</span><span><b>Новый шаблон</b><span>расход, доход или смена</span></span></button></div>
+ sheet('Быстро добавить',`<div class="tplgrid">${shiftTile()}${tp.map((t,i)=>`<button type="button" class="tpl${t.pi!=null?' pinned':''}" data-act="tplGo" data-src="s" data-v="${i}">${tplIcon(t)}<span><b>${esc(t.name)}</b><span>${esc(tplAmt(t))}</span></span></button>`).join('')}<button type="button" class="tpl new" data-act="tplNew"><span class="ic" style="background:var(--fill2);color:var(--blue)">${svg('plus',2.6)}</span><span><b>Новый шаблон</b><span>расход, доход или смена</span></span></button></div>
  ${quickRow('s')}<div class="qlinks"><button type="button" class="btn" data-act="addTx">Подробно…</button><button type="button" class="btn" data-act="addShift">Смена</button>${at?`<button type="button" class="btn" data-act="addTexpQ" data-id="${esc(at.id)}">В поездку</button>`:''}</div>
  <p class="fhint" style="margin:12px 4px 0;text-align:center">Касание по шаблону сразу записывает операцию — её можно отменить. Удерживайте шаблон, чтобы изменить или закрепить.</p>`,
  (v,f)=>{const q=f.querySelector('.qamt');if(q&&q.value.trim()){qAdd(f.querySelector('.qrow'));return false}},{saveText:'Готово'})}
@@ -1084,10 +1128,84 @@ function tplSheet(t,from){const pinned=t&&t.pi!=null;t={type:'exp',cat:'food',su
  {saveText:'Сохранить',delAct:pinned?()=>{const tp=[...(S.set.tpls||[])];tp.splice(t.pi,1);S.set={...S.set,tpls:tp};saveSet(true);toast('Шаблон удалён');setTimeout(()=>{if(from==='s')quickSheet();else render()},0)}:null});
  const sync=()=>{f.dataset.ty=f.querySelector('[name=type]').value};
  f.addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;f.querySelectorAll('[data-ty]').forEach(x=>x.setAttribute('aria-pressed',x===b));f.querySelector('[name=type]').value=b.dataset.ty;sync()});sync()}
-const WMETA={balance:['wallet','var(--blue)'],month:['card','var(--blue)'],budget:['wallet','var(--green)'],salary:['clock','var(--indigo)'],trip:['plane','var(--teal)'],goal:['target','var(--purple)'],week:['chart','var(--orange)'],cats:['chart','#FF2D55'],food:['food','#FF9500'],recent:['card','var(--blue)'],rec:['repeat','var(--indigo)'],chart6:['chart','var(--green)'],quick:['plus','var(--blue)']};
+const WMETA={shift:['clock','var(--green)'],balance:['wallet','var(--blue)'],month:['card','var(--blue)'],budget:['wallet','var(--green)'],salary:['clock','var(--indigo)'],trip:['plane','var(--teal)'],goal:['target','var(--purple)'],week:['chart','var(--orange)'],cats:['chart','#FF2D55'],food:['food','#FF9500'],recent:['card','var(--blue)'],rec:['repeat','var(--indigo)'],chart6:['chart','var(--green)'],quick:['plus','var(--blue)']};
 function widgetSheet(){const ws=widgets();
  sheet('Добавить виджет',`<div class="list">${Object.entries(WIDGETS).map(([k,m])=>`<div class="row wopt"><span class="ic" style="background:${WMETA[k][1]}">${svg(WMETA[k][0])}</span><div class="t"><b>${m.n}</b><span>${m.d}${ws.some(w=>w.k===k)?' · уже есть':''}</span></div><div class="seg">${m.sizes.map(s=>`<button type="button" data-act="wAddK" data-k="${k}" data-v="${s}" aria-label="Добавить ${m.n}, размер ${s.toUpperCase()}">${s.toUpperCase()}</button>`).join('')}</div></div>`).join('')}</div><p class="fhint mt" style="margin-top:10px">S — маленький квадрат, M — на всю ширину, L — большой. Нажмите размер, чтобы добавить.</p>`,()=>{},{saveText:'Готово'})}
 function delUndo(c,o,label){del(c,o.id);toast(label,{undo:()=>put(c,o)})}
+
+/* ---------- custom pickers: iOS-style menus instead of native <select>, glass calendar instead of native date popup ---------- */
+let pop=null;
+function closePop(focus=true){if(!pop)return;const a=pop.anchor;pop.el.remove();pop=null;if(a){a.setAttribute('aria-expanded','false');if(focus&&a.isConnected)a.focus({preventScroll:true})}}
+function showPop(el,anchor){closePop(false);el.style.visibility='hidden';document.documentElement.appendChild(el);
+ const r=anchor.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,w=el.offsetWidth,h=el.offsetHeight;
+ let left=Math.min(Math.max(8,r.right-w),vw-w-8),top=r.bottom+6;if(top+h>vh-8&&r.top-h-6>8)top=r.top-h-6;top=Math.max(8,Math.min(top,vh-h-8));
+ el.style.left=left+'px';el.style.top=top+'px';el.style.visibility='';anchor.setAttribute('aria-expanded','true');pop={el,anchor,t:Date.now()}}
+const selLabel=s=>(s.options[s.selectedIndex]?.textContent||'—').trim();
+function enhanceSelect(sel){if(sel.dataset.enh)return;sel.dataset.enh='1';
+ const b=document.createElement('button');b.type='button';b.className='csel-btn'+(sel.classList.contains('pill')?' pill':'');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+ const lab=sel.getAttribute('aria-label')||sel.closest('label')?.querySelector('span')?.textContent||'';if(lab)b.setAttribute('aria-label',lab+': '+selLabel(sel));
+ if(sel.getAttribute('style'))b.setAttribute('style',sel.getAttribute('style'));
+ b.innerHTML=`<span class="csel-v"></span>${svg('updown',2.2)}`;const upd=()=>{b.querySelector('.csel-v').textContent=selLabel(sel);if(lab)b.setAttribute('aria-label',lab+': '+selLabel(sel))};upd();
+ sel.addEventListener('change',upd);sel.classList.add('csel-native');sel.before(b);
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(pop&&pop.anchor===b){closePop();return}openMenu(sel,b)})}
+function openMenu(sel,b){const el=document.createElement('div');el.className='pop menu';el.setAttribute('role','listbox');
+ const item=o=>{const on=o.value===sel.value;const it=document.createElement('button');it.type='button';it.className='mi';it.setAttribute('role','option');it.setAttribute('aria-selected',on);it.innerHTML=`<span class="ck">${on?svg('check',2.6):''}</span><span></span>`;it.lastChild.textContent=o.textContent.trim();
+  it.addEventListener('click',e=>{e.stopPropagation();if(sel.value!==o.value){sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}))}closePop()});return it};
+ [...sel.children].forEach(c=>{if(c.tagName==='OPTGROUP'){const h=document.createElement('div');h.className='mh';h.textContent=c.label;el.appendChild(h);[...c.children].forEach(o=>el.appendChild(item(o)))}else el.appendChild(item(c))});
+ el.addEventListener('keydown',e=>{const its=[...el.querySelectorAll('.mi')],i=its.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();its[Math.min(its.length-1,i+1)]?.focus()}else if(e.key==='ArrowUp'){e.preventDefault();its[Math.max(0,i-1)]?.focus()}else if(e.key==='Escape'){e.preventDefault();closePop()}else if(e.key==='Tab'){closePop(false)}});
+ showPop(el,b);const cur=el.querySelector('.mi[aria-selected=true]')||el.querySelector('.mi');if(cur){el.scrollTop=Math.max(0,cur.offsetTop-el.clientHeight/2+cur.offsetHeight/2);cur.focus({preventScroll:true})}}
+const dateLabel=v=>{if(!v)return'Не выбрана';if(v===today())return'Сегодня, '+fmtD(v);if(v===addDays(today(),-1))return'Вчера, '+fmtD(v);if(v===addDays(today(),1))return'Завтра, '+fmtD(v);const d=parseD(v);return `${d.getDate()} ${MG[d.getMonth()]} ${d.getFullYear()}`};
+function enhanceDate(inp){if(inp.dataset.enh)return;inp.dataset.enh='1';
+ const b=document.createElement('button');b.type='button';b.className='csel-btn cdate-btn';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
+ const lab=inp.closest('label')?.querySelector('span')?.textContent||'Дата';
+ const upd=()=>{b.textContent=dateLabel(inp.value);b.setAttribute('aria-label',lab+': '+dateLabel(inp.value))};upd();
+ inp.addEventListener('change',upd);inp.addEventListener('input',upd);inp.classList.add('csel-native');inp.before(b);
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(pop&&pop.anchor===b){closePop();return}openCal(inp,b,(inp.value||today()).slice(0,7))})}
+function openCal(inp,b,ym){const el=document.createElement('div');el.className='pop cal';el.setAttribute('role','dialog');el.setAttribute('aria-label','Выбор даты');
+ const set=v=>{inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));closePop()};
+ const draw=()=>{const [y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,start=addDays(`${ym}-01`,-off),t=today(),sel=inp.value;
+  const cells=[...Array(42)].map((_,i)=>{const d=addDays(start,i),cls=[d.slice(0,7)!==ym?'out':'',d===t?'td':'',d===sel?'sel':''].join(' ').trim();return `<button type="button" data-d="${d}" class="${cls}" aria-label="${esc(dateLabel(d))}"${d===sel?' aria-current="date"':''}>${+d.slice(8)}</button>`}).join('');
+  const clear=inp.name==='deadline'||inp.dataset.clear==='1';
+  el.innerHTML=`<div class="cal-h"><button type="button" data-m="-1" aria-label="Предыдущий месяц">${svg('chev',2.6)}</button><b>${esc(monthName(ym))}</b><button type="button" data-m="1" aria-label="Следующий месяц">${svg('chevr',2.6)}</button></div>
+  <div class="cal-g">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span class="wd">${d}</span>`).join('')}${cells}</div>
+  <div class="cal-f"><button type="button" data-q="${t}">Сегодня</button><button type="button" data-q="${addDays(t,-1)}">Вчера</button>${clear?'<button type="button" data-q="">Очистить</button>':''}</div>`};
+ el.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('button');if(!x)return;if(x.dataset.m){ym=addMonths(ym,+x.dataset.m);draw();el.querySelector(`[data-m="${x.dataset.m}"]`)?.focus()}else if(x.dataset.d)set(x.dataset.d);else if(x.dataset.q!=null)set(x.dataset.q)});
+ el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closePop()}else if(e.key==='Tab')closePop(false)});
+ draw();showPop(el,b);(el.querySelector('.cal-g .sel')||el.querySelector('.cal-g .td')||el.querySelector('.cal-g button')).focus({preventScroll:true})}
+function enhanceIn(root){root.querySelectorAll?.('select:not([data-enh])').forEach(enhanceSelect);root.querySelectorAll?.('input[type=date]:not([data-enh])').forEach(enhanceDate)}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.tagName==='SELECT')enhanceSelect(n);else if(n.tagName==='INPUT'&&n.type==='date')enhanceDate(n);else enhanceIn(n)}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('pointerdown',e=>{if(pop&&!pop.el.contains(e.target)&&!pop.anchor.contains(e.target))closePop(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop){e.stopPropagation();closePop()}},true);
+window.addEventListener('resize',()=>closePop(false));
+document.addEventListener('scroll',e=>{if(pop&&Date.now()-pop.t>350&&!pop.el.contains(e.target))closePop(false)},true);
+
+/* ---------- open shifts: start now, mark the end when the shift is over (no fixed end time) ---------- */
+const openShift=()=>S.shifts.filter(s=>s.open).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start))[0];
+const nowHM=(step=5)=>{const d=new Date();const m=Math.floor(d.getMinutes()/step)*step;return `${pad(d.getHours())}:${pad(m)}`};
+function shiftStartSheet(){if(openShift())return shiftEndSheet();
+ const f=sheet('Начать смену',`<div class="shift-hero"><span class="ic" style="background:var(--green);width:52px;height:52px;border-radius:16px">${svg('clock',2.2)}</span><div><b>Время окончания не нужно</b><span>Отметите его, когда смена закончится — на Обзоре, в Зарплате или в «+».</span></div></div>
+ <div class="form">${fl('Дата',inp('date',today(),'date'))}${fl('Начало',inp('start',nowHM(),'time'))}${fl(`Ставка, ${esc(B())}/ч`,inp('rate',S.set.rate,'number'))}</div>
+ <button type="button" class="btn wide" data-act="addShift" style="margin-bottom:6px">Добавить прошедшую смену целиком</button>`,
+ v=>{if(!v.start){toast('Укажите время начала');return false}const o={id:newId(),date:v.date||today(),start:v.start,end:'',open:true,brk:0,rate:parseFloat(String(v.rate).replace(',','.'))||S.set.rate,xh:0,bonus:0,note:'',otAfter:S.set.otAfter,otMult:S.set.otMult};
+  put('shifts',o);toast(`Смена началась в ${o.start}`,{undo:()=>del('shifts',o.id)})},{saveText:'Начать'})}
+function shiftEndSheet(){const s=openShift();if(!s)return shiftStartSheet();
+ const f=sheet('Закончить смену',`<div class="shift-hero"><span class="ic" style="background:var(--green);width:52px;height:52px;border-radius:16px">${svg('clock',2.2)}</span><div><b>Смена с ${esc(s.start)}${s.date!==today()?' · '+esc(fmtD(s.date)):''}</b><span>Проверьте время окончания и впишите чаевые.</span></div></div>
+ <div class="form">${fl('Окончание',inp('end',nowHM(1),'time'))}${fl('Перерыв, мин',inp('brk',s.brk||'','number','placeholder="0"'))}${fl('Чаевые / бонус',inp('bonus',s.bonus||'','number','placeholder="0"'))}${fl('Заметка',inp('note',s.note,'text','placeholder="Необязательно"'))}</div>
+ <div class="form" style="padding:0">${fl('Начало',inp('start',s.start,'time'))}${fl(`Ставка, ${esc(B())}/ч`,inp('rate',s.rate,'number'))}</div>
+ <div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="muted">За смену</span><span class="mid num" id="seTot"></span></div><div class="muted small" id="seDet"></div></div>`,
+ v=>{if(!v.end){toast('Укажите время окончания');return false}const o={...s,start:v.start||s.start,end:v.end,brk:+v.brk||0,bonus:parseFloat(String(v.bonus).replace(',','.'))||0,note:v.note.trim(),rate:parseFloat(String(v.rate).replace(',','.'))||s.rate,open:false};
+  const c=shiftCalc(o);if(c.hrs>16)toast('Смена длиннее 16 часов — проверьте время');put('shifts',o);toast(`Смена закончена: ${fmtH(c.hrs)} · ${m0(c.pay)}`,{undo:()=>put('shifts',s)})},
+ {saveText:'Готово',delAct:()=>delUndo('shifts',s,'Смена удалена')});
+ const upd=()=>{const g=n=>f.querySelector(`[name=${n}]`).value;const c=shiftCalc({...s,open:false,start:g('start'),end:g('end'),brk:g('brk'),bonus:g('bonus'),rate:g('rate')});
+  $('#seTot').textContent=m0(c.pay);$('#seDet').textContent=`${fmtH(c.hrs)} работы${c.ot?`, из них сверхурочно ${fmtH(c.ot)}`:''}${c.bonus?`, чаевые и бонус ${m0(c.bonus)}`:''}`};
+ f.addEventListener('input',upd);f.addEventListener('change',upd);upd()}
+function shiftTile(){const o=openShift();
+ return o?`<button type="button" class="tpl shift-on" data-act="shiftEnd"><span class="ic" style="background:var(--green)">${svg('clock')}</span><span><b>Закончить смену</b><span>идёт <span data-live="dur">${fmtH(shiftCalc(o).hrs)}</span></span></span></button>`
+  :`<button type="button" class="tpl" data-act="shiftStart"><span class="ic" style="background:var(--green)">${svg('clock')}</span><span><b>Начать смену</b><span>с ${nowHM()}</span></span></button>`}
+function shiftBanner(){const o=openShift();if(o){const c=shiftCalc(o);return `<div class="card banner live"><span class="ic" style="background:var(--green)">${svg('clock')}</span><span class="t"><b>Смена идёт · <span data-live="dur">${fmtH(c.hrs)}</span></b><span>с ${esc(o.start)}${o.date!==today()?' · '+esc(fmtD(o.date)):''} · ≈ <span data-live="pay">${m0(c.pay)}</span> без чаевых</span></span><button class="btn pri" data-act="shiftEnd">Закончить</button></div>`}
+ return UI.salMonth===curYM()?`<button class="card banner" data-act="shiftStart"><span class="ic" style="background:var(--green)">${svg('clock')}</span><span class="t"><b>Начать смену</b><span>Время окончания отметите в конце</span></span><span class="btn pri">Начать</span></button>`:''}
+setInterval(()=>{const o=openShift();if(!o)return;const c=shiftCalc(o);document.querySelectorAll('[data-live=dur]').forEach(e=>e.textContent=fmtH(c.hrs));document.querySelectorAll('[data-live=pay]').forEach(e=>e.textContent=m0(c.pay))},30000);
 
 /* ---------- events ---------- */
 let suppressClick=0;
@@ -1119,7 +1237,7 @@ document.addEventListener('click',e=>{
   wSize:()=>{const w=widgets(),i=+v,sz=WIDGETS[w[i].k].sizes;w[i]={...w[i],s:sz[(sz.indexOf(w[i].s)+1)%sz.length]};setWidgets(w)},
   tplGo:()=>tplRun((b.dataset.src==='w'?UI.tplW:UI.tplS)?.[+v]),tplNew:()=>tplSheet(null,b.closest('.sheet')?'s':''),
   tplEdit:()=>{const i=+String(v).slice(1);const t=(S.set.tpls||[])[i];if(t)tplSheet({...t,pi:i},'')},
-  qAdd:()=>qAdd(b.closest('.qrow')),
+  qAdd:()=>qAdd(b.closest('.qrow')),shiftStart:()=>openShift()?shiftEndSheet():shiftStartSheet(),shiftEnd:()=>openShift()?shiftEndSheet():shiftStartSheet(),
   ...PLAT.acts
  };
  if(A[a]){e.preventDefault();A[a]()}
